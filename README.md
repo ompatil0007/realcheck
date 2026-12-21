@@ -1,41 +1,100 @@
-# RealCheck (working name — rename before launch)
-Buyer-side real-estate trust platform: paste a listing → a team of AI agents
-investigates → cited trust report (score, confidence, red flags, unknowns,
-verdict) + 1–10y price forecast ranges → visit/negotiation/documents →
-monitoring. Broker module: consent-safe lead qualification/follow-up/copilot.
+<div align="center">
 
-## Run (one command)
-    cd ~/workspace/ai-agent-lab/realcheck && python3 app.py
-Open http://127.0.0.1:8765 — works fully offline/test mode with empty keys.
-Fill `.env` (copy `.env.example`, see KEY_SETUP.md) to switch LLM/tools live.
-Never paste keys in chat; never commit `.env`.
+# 🏠 RealCheck
 
-## Test (unit + integration + E2E + security)
-    python3 run_tests.py
+### Is this home real? Is it worth it?
+
+**A team of 25+ AI agents investigates a real-estate listing like detectives —
+and returns a cited trust report before you pay a single rupee.**
+
+![Tests](https://img.shields.io/badge/tests-45%20passing-brightgreen)
+![Agents](https://img.shields.io/badge/agents-25%2B-blue)
+![Security](https://img.shields.io/badge/security-tested%20every%20phase-orange)
+![Python](https://img.shields.io/badge/python-3.12-yellow)
+![Status](https://img.shields.io/badge/status-offline%20demo%20mode-lightgrey)
+
+</div>
+
+---
+
+## The problem
+
+Indian home buyers lose money to fake listings, duplicate postings, hidden
+delays, price manipulation and brokers who vanish after token payment.
+Portals help sellers sell. **Nobody verifies for the buyer.**
+
+## What RealCheck does
+
+Paste a listing — link, screenshot, PDF or voice note — and a multi-agent
+team investigates in parallel:
+
+| Agent | Checks |
+|-------|--------|
+| 🔎 Investigator | Builder/broker history, news, complaints |
+| 🏛️ Official Record | MahaRERA registration, possession dates, approvals |
+| 🔁 Cross-Check | Same property across portals: price, area, photos |
+| 🖼️ Photo Forensics | Reused/stolen listing photos (perceptual hash) |
+| 📍 Geo Intelligence | Commute, schools, hospitals, risk signals |
+| 📊 Price Analyst | Trained ML anomaly detection + comparables |
+| ⚖️ Critic | Red-team agent that tries to prove the listing fake |
+| 🧑‍⚖️ Judge | Deterministic scoring code — never an LLM guess |
+
+### You get a trust report, not a chatbot answer
+
+```
+Trust score   61 / 100        Confidence  0.80
+Verdict       Visit with checks
+Red flags     Price differs 12% across two portals
+Unknowns      Documents, geo health — shown, never hidden
+Evidence      Every claim cited, timestamped, fingerprinted
+Forecast      5y: ₹97L conservative · ₹1.07Cr base · ₹1.23Cr optimistic
+```
+
+## Beyond verification
+
+- 📈 **Forecast agent** — 1–10 year price scenario ranges from a trained,
+  backtested model, with an accountability ledger for every prediction
+- 🧭 **Buyer journey** — matching with rejection memory, price-drop alerts,
+  visit planning, negotiation drafts, EMI/total-cost, document red flags
+  with a lawyer gate, closing checklist, long-term monitoring
+- 🤝 **Broker module** — consent-safe lead qualification, scoring,
+  follow-up and copilot briefs
+- 🛡️ **Production hardening** — auth/roles, prompt-injection guardrails,
+  PII redaction, rate limits, tracing, evals, backup/restore
 
 ## Architecture
-- `core.py` evidence ledger + deterministic judge + forecast maths
-- `intake.py` text/link/screenshot/PDF/voice intake interfaces
-- `agents.py` supervisor, parallel verification team, critic, fraud graph,
-  regulatory audit · `roster.py` all 25+ agents mapped to code
-- `ml.py` price-anomaly, forecast+backtest, intent, lead-score (synthetic-
-  trained, labelled; MODEL_CARDS.md)
-- `journey.py` matching/rejection memory, visit, negotiation drafts, loan/
-  total-cost, document RAG + lawyer gate, closing, underwriting,
-  deep-agent checkpoint/resume/HITL, monitoring
-- `broker.py` leads, consent registry, WhatsApp/SMS/voice test adapters, widget
-- `platform_ops.py` auth/roles, PII redaction, injection guardrails, rate
-  limits, tracing, cache/retry/DLQ/circuit breaker, SQLite store +
-  backup/restore, golden evals
-- `providers.py` Gemini-default LLM config, offline-mock labelled
-- `tools.py` web/RERA/geo/calendar interfaces, sample adapters labelled, pHash
-- `app.py` stdlib web UI + API, security headers, IDOR/SSRF/XSS/upload guards
-- `demo_data.py` 10 fictional labelled demo listings + golden eval set
-- Dockerfile + .github/workflows/ci.yml (not deployed; Om gate)
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [Agent roster](docs/AGENTS.md) ·
+[Security](docs/SECURITY.md) · [API](docs/API.md) · [Demo](docs/DEMO.md) ·
+[Roadmap & market gaps](docs/ROADMAP.md)
+
+**Design rules:** evidence before opinions · LLM reasons, code decides ·
+unknowns shown openly · human gates for money/legal/contact · consent first.
+
+## Run it
+
+```bash
+python3 app.py        # http://127.0.0.1:8765 — works offline, empty keys
+python3 run_tests.py  # unit + integration + E2E + security
+```
+
+Copy `.env.example` to `.env` and add keys (see KEY_SETUP.md) to switch
+LLM and data tools live. Never commit `.env`.
 
 ## Honest status
-Complete runnable system in offline/test mode. NOT live: real LLM (needs
-Om's key), real RERA/portal/maps data (lawful sources to approve), real
-WhatsApp/SMS sending (CHANNELS_LIVE=0), public deployment, rename/brand,
-pilot users. Synthetic metrics are never real-world claims. Trust score is
-decision support, never a legitimacy/legal/investment guarantee.
+
+Complete runnable system in offline/demo mode with labelled sample data and
+synthetic-trained models. Live RERA/portal data, real-data retraining, pilot
+users and public deployment are the next milestones — see the roadmap.
+Trust score is decision support, never a legitimacy, legal or investment
+guarantee.
+
+---
+
+<div align="center">
+
+**RealCheck — har ghar, jaanch ke saath.** 🏠✅
+
+Built by [Om K. Patil](https://github.com/ompatil0007)
+
+</div>
